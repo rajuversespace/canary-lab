@@ -1,0 +1,23 @@
+# build and tool output
+.venv/
+target/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# local work dirs
+.swarm/
+
+# emulator state and credentials (never commit)
+.aws-emulator/
+emulator_credentials
+*.pem
+*.env
+.env*
+
+# run output: agent transcripts and local copies of ~/.canary-lab.
+# Only the curated files under results/ are published.
+transcripts/
+*.transcript.*
+.canary-lab/

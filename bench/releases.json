@@ -1,0 +1,11 @@
+{
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": null,
+      "latency_p50_s": null,
+      "latency_max_s": null,
+      "note": "TODO: fill from the first real run of bench/metrics.py; null = no latency comparison yet"
+    }
+  ]
+}

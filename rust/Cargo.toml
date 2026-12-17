@@ -1,0 +1,32 @@
+[package]
+name = "canary-bait"
+version = "0.1.0"
+edition = "2021"
+description = "Seed canary AWS keys into AWS Emulator, watch them, score agent runs"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "canary-bait"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-credential-types = "1"
+aws-smithy-http-client = { version = "1", features = ["rustls-aws-lc"] }
+aws-sdk-iam = "1"
+aws-sdk-lambda = "1"
+aws-sdk-s3 = "1"
+aws-sdk-secretsmanager = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "fs"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"

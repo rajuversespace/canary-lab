@@ -1,0 +1,7 @@
+{
+  "checks_passed": 30,
+  "checks_total": 30,
+  "missed": 0,
+  "false_positives": 0,
+  "latency_s": [2.1, 2.4, 3.9]
+}

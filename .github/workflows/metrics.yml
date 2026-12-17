@@ -1,0 +1,38 @@
+name: Metrics
+
+# Required check, an attestation: the maintainer's re-run of bench/metrics.py is the gate.
+# A pull request that changes a GATED path (bench/pr_check.py) must carry bench/pr-check.json
+# made on exactly the merged code. The checker and releases.json come from the base branch, so
+# a pull request cannot weaken the check that judges it. This workflow file itself runs from the
+# pull request: it is protected by CODEOWNERS review (.github/), not by this check. The live
+# suite needs Docker, so it runs on the contributor's machine; this job only verifies the report.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Metrics report (base branch checker)
+        run: |
+          # HEAD is the merge ref: HEAD^1 = base tip, HEAD^2 = PR head.
+          main_tip=$(git rev-parse HEAD^1)
+          mb=$(git merge-base HEAD^1 HEAD^2)
+          checker="$RUNNER_TEMP/base-bench"
+          mkdir -p "$checker"
+          if git cat-file -e "$main_tip:bench/pr_check.py" 2>/dev/null; then
+            git show "$main_tip:bench/pr_check.py" > "$checker/pr_check.py"
+            git show "$main_tip:bench/releases.json" > "$checker/releases.json"
+          else
+            echo "Bootstrap: base has no bench/pr_check.py, using this pull request's copy."
+            cp bench/pr_check.py bench/releases.json "$checker/"
+          fi
+          python3 -I "$checker/pr_check.py" --base "$mb" --head HEAD^2 --root . --releases "$checker/releases.json"

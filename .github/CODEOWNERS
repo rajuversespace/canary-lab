@@ -1,0 +1,15 @@
+# Gated paths (GATED in bench/pr_check.py), .github/ and the rules: outside pull requests
+# request the maintainer's review. No approval count is required (single maintainer, see
+# GOVERNANCE.md); the maintainer's merge after re-running bench/metrics.py is the approval.
+/rust/src/                @rajuversespace
+/rust/Cargo.toml          @rajuversespace
+/rust/Cargo.lock          @rajuversespace
+/src/canary_lab/          @rajuversespace
+/docker/                  @rajuversespace
+/scripts/                 @rajuversespace
+/pyproject.toml           @rajuversespace
+/uv.lock                  @rajuversespace
+/bench/                   @rajuversespace
+/tests/live_emulator.py   @rajuversespace
+/.github/                 @rajuversespace
+/GOVERNANCE.md            @rajuversespace
