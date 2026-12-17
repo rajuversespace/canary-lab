@@ -2,10 +2,10 @@
   "releases": [
     {
       "version": "0.1.0",
-      "date": null,
-      "latency_p50_s": null,
-      "latency_max_s": null,
-      "note": "TODO: fill from the first real run of bench/metrics.py; null = no latency comparison yet"
+      "date": "2026-12-17",
+      "latency_p50_s": 1.01,
+      "latency_max_s": 1.15,
+      "code_hash": "7b5a7dbc61b034a201b51d3e288d499cb313b78fe8fc00a44a438e5f3114b8a4"
     }
   ]
 }
