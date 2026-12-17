@@ -36,6 +36,9 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src tests bench
+      # scoring tests call the Rust binary (canary-bait score)
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - run: cargo build --locked --release --manifest-path rust/Cargo.toml
       - run: uv run pytest -q
 
   shell:
